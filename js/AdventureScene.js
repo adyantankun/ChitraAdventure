@@ -83,8 +83,8 @@ const TUNING = {
     runSpeed: 145,
     jumpVelocity: -300,
 
-    feetOffsetStanding: 21,
-    feetOffsetLying: 12.5,
+    feetOffsetStanding: 4.1,
+    feetOffsetLying: 9,
 
     body: {
       lying: {
@@ -105,9 +105,9 @@ const TUNING = {
   },
 
   adyan: {
-    riseScale: 0.10,
-    walkScale: 0.08,
-    walkSpeed: 125,
+    riseScale: 0.20,
+    walkScale: 0.18,
+    walkSpeed: 48,
 
     body: {
       rise: {
@@ -2298,10 +2298,6 @@ class AdventureScene extends Phaser.Scene {
       bodyOffset: [29, 82]
     });
 
-    if (this.sohan) {
-      this.sohan.setVisible(false);
-    }
-
     return this.sohan;
   }
 
@@ -2314,7 +2310,6 @@ class AdventureScene extends Phaser.Scene {
     if (
       this.sohanIntroTriggered ||
       this.sohanIntroDone ||
-      !this.swordEquipped ||
       !this.sohan ||
       !this.sohan.active ||
       this.sohan.dead ||
@@ -2371,19 +2366,17 @@ class AdventureScene extends Phaser.Scene {
       showDialogue(
         this,
         [
-        'Sohan: Well, well. What do we have here?',
-        'Chitra: Move.',
-        'Sohan: That is no way to greet someone.',
-        'Chitra: I am not interested. Move.',
-        'Sohan: That is a pretty interesting sword you have got there.',
-        'Chitra: It is mine.',
-        'Sohan: Not for long.',
-        'Chitra: Excuse me?',
-        'Sohan: Hand it over. I could make good use of something like that.',
-        'Chitra: I said no.',
-        'Sohan: You really think you can stop me?',
-        'Chitra: I do not think. I know.',
-        'Sohan: Let us see about that!'
+          'Sohan: Well, well. What do we have here?',
+          'Chitra: Move.',
+          'Sohan: That is no way to greet someone.',
+          'Chitra: I am not interested. Move.',
+          'Sohan: That sword looks valuable.',
+          'Chitra: You left it behind.',
+          'Sohan: It is mine. Hand it over.',
+          'Chitra: I was just picking it up.',
+          'Sohan: Not anymore. You really think you can stop me?',
+          'Chitra: I do not think. I know.',
+          'Sohan: Let us see about that!'
         ],
         () => {
           if (!this.chitra || !this.chitra.active) return;
@@ -2828,17 +2821,21 @@ class AdventureScene extends Phaser.Scene {
       chitraStart.x,
       chitraStart.y + TUNING.chitra.feetOffsetStanding
     );
+    const adyanGroundY = this.findGroundY(
+      adyanStart.x,
+      groundY
+    );
 
 
     this.chitra = this.physics.add.sprite(
       chitraStart.x,
-      groundY - TUNING.chitra.feetOffsetLying,
+      groundY + TUNING.chitra.feetOffsetLying,
       'chitraSit'
     )
       .setOrigin(0.5, 1)
       .setScale(0.20)
       .setDepth(
-        this.actorDepth(chitraStart.y)
+        this.actorDepth(groundY)
       );
 
 
@@ -2939,13 +2936,14 @@ class AdventureScene extends Phaser.Scene {
 
     this.adyan = this.physics.add.sprite(
       adyanStart.x,
-      adyanStart.y,
+      adyanGroundY + (256 - 236) * TUNING.adyan.riseScale,
       'adyanRise',
       0
     )
+      .setOrigin(0.5, 1)
       .setScale(TUNING.adyan.riseScale)
       .setDepth(
-        this.actorDepth(adyanStart.y)
+        this.actorDepth(adyanGroundY)
       );
 
     this.adyan.body.setAllowGravity(false);
@@ -2977,12 +2975,11 @@ class AdventureScene extends Phaser.Scene {
       'Adyan: You will always be my queen.',
       'Chitra: I do not want you.',
       'Adyan: ...I understand.',
-      'Adyan: I suppose... I should go, then.',
-      'Chitra: Adyan...',
-      'Adyan: Take care of yourself, Chitra.'
+      'Adyan: I suppose... I should go, then.'
       ],
       () => this.playOpeningCutscene(
         groundY,
+        adyanGroundY,
         exitSpot
       )
     );
@@ -3049,8 +3046,9 @@ class AdventureScene extends Phaser.Scene {
 // OPENING CUTSCENE
 // ============================================================
 
-  playOpeningCutscene(groundY, exitSpot) {
+  playOpeningCutscene(groundY, adyanGroundY, exitSpot) {
     let chitraStanding = false;
+    let adyanStanding = false;
     let adyanExited = false;
     let handoffStarted = false;
 
@@ -3096,15 +3094,82 @@ class AdventureScene extends Phaser.Scene {
 
       this.playChitra('chitraIdle');
 
-      this.chitra.y =
-        groundY - TUNING.chitra.feetOffsetStanding;
+      this.chitra.y = groundY + TUNING.chitra.feetOffsetStanding;
 
       this.chitra.body.setVelocity(0, 0);
+      this.chitra.body.reset(this.chitra.x, this.chitra.y);
 
       this.chitraState = 'idle';
       chitraStanding = true;
 
-      completeOpening();
+      continueAfterStanding();
+    };
+
+    const continueAfterStanding = () => {
+      if (!chitraStanding || !adyanStanding || this.openingDialogueStarted) {
+        return;
+      }
+
+      this.openingDialogueStarted = true;
+
+      showDialogue(
+        this,
+        [
+          'Chitra: Adyan...',
+          'Adyan: Take care of yourself, Chitra.'
+        ],
+        beginAdyanExit
+      );
+    };
+
+    const beginAdyanExit = () => {
+      if (!this.adyan || !this.adyan.active) {
+        adyanExited = true;
+        completeOpening();
+        return;
+      }
+
+      this.adyan
+        .setTexture('adyanWalk', 0)
+        .setScale(TUNING.adyan.walkScale);
+      this.adyan.y =
+        adyanGroundY + (256 - 247) * TUNING.adyan.walkScale;
+
+      this.setBody(
+        this.adyan,
+        TUNING.adyan.body.walk
+      );
+
+      this.adyan.body.reset(this.adyan.x, this.adyan.y);
+      this.adyan.body.setAllowGravity(false);
+      this.adyan.play('adyanWalk');
+
+      const dir = exitSpot.x >= this.adyan.x ? 1 : -1;
+      this.adyan.setFlipX(dir < 0);
+      this.adyan.body.setVelocityX(dir * TUNING.adyan.walkSpeed);
+
+      const leaveCheck = this.time.addEvent({
+        delay: 40,
+        loop: true,
+        callback: () => {
+          if (!this.adyan || !this.adyan.active) {
+            leaveCheck.remove();
+            return;
+          }
+
+          const reached = dir > 0
+            ? this.adyan.x >= exitSpot.x
+            : this.adyan.x <= exitSpot.x;
+
+          if (!reached) return;
+
+          this.adyan.body.setVelocityX(0);
+          this.adyan.destroy();
+          leaveCheck.remove();
+          adyanExited = true;
+          completeOpening();
+        }
+      });
     };
 
 
@@ -3114,69 +3179,24 @@ class AdventureScene extends Phaser.Scene {
       'animationcomplete-adyanRiseUp',
       () => {
         if (!this.adyan || !this.adyan.active) {
+          adyanStanding = true;
+          continueAfterStanding();
           return;
         }
 
-        this.adyan
-          .setTexture('adyanWalk', 0)
-          .setScale(TUNING.adyan.walkScale);
-
-        this.setBody(
-          this.adyan,
-          TUNING.adyan.body.walk
-        );
-
-        this.adyan.body.setAllowGravity(false);
-        this.adyan.play('adyanWalk');
-
-        const dir = exitSpot.x >= this.adyan.x ? 1 : -1;
-
-        this.adyan.setFlipX(dir < 0);
-
-        this.adyan.body.setVelocityX(
-          dir * TUNING.adyan.walkSpeed
-        );
-
-
-        // Chitra gets up when Adyan begins walking away.
-
-        this.playChitra('chitraStandUp');
-
-        this.chitra.once(
-          'animationcomplete-chitraStandUp',
-          onChitraStanding
-        );
-
-
-        const leaveCheck = this.time.addEvent({
-          delay: 40,
-          loop: true,
-
-          callback: () => {
-            if (!this.adyan || !this.adyan.active) {
-              leaveCheck.remove();
-              return;
-            }
-
-            const reached = dir > 0
-              ? this.adyan.x >= exitSpot.x
-              : this.adyan.x <= exitSpot.x;
-
-            if (!reached) {
-              return;
-            }
-
-            this.adyan.body.setVelocityX(0);
-            this.adyan.destroy();
-
-            leaveCheck.remove();
-
-            adyanExited = true;
-
-            completeOpening();
-          }
-        });
+        this.adyan.body.setVelocity(0, 0);
+        this.adyan.y =
+          adyanGroundY + (256 - 250) * TUNING.adyan.riseScale;
+        this.adyan.body.reset(this.adyan.x, this.adyan.y);
+        adyanStanding = true;
+        continueAfterStanding();
       }
+    );
+
+    this.playChitra('chitraStandUp');
+    this.chitra.once(
+      'animationcomplete-chitraStandUp',
+      onChitraStanding
     );
   }
 
@@ -3535,6 +3555,17 @@ class AdventureScene extends Phaser.Scene {
     }
 
     if (
+      this.sohan &&
+      this.sohan.active &&
+      !this.sohanDefeated &&
+      this.sohanIntroDone &&
+      this.distanceToPoint(this.sohan) < 110
+    ) {
+      this.setPrompt('PRESS F  •  PUNCH SOHAN');
+      return;
+    }
+
+    if (
       this.swordOnGround &&
       this.swordOnGround.active &&
       !this.swordEquipped
@@ -3542,7 +3573,11 @@ class AdventureScene extends Phaser.Scene {
       const dSword = this.distanceToPoint(this.swordMarker);
 
       if (dSword < 64) {
-        this.setPrompt('PRESS E  •  PICK UP THE SWORD');
+        this.setPrompt(
+          this.sohan && this.sohan.active && !this.sohanDefeated
+            ? 'PRESS E  •  REACH FOR THE SWORD'
+            : 'PRESS E  •  PICK UP THE SWORD'
+        );
         return;
       }
 
@@ -3555,17 +3590,6 @@ class AdventureScene extends Phaser.Scene {
 
         return;
       }
-    }
-
-    if (
-      this.sohan &&
-      this.sohan.active &&
-      !this.sohanDefeated &&
-      this.sohanIntroDone &&
-      this.distanceToPoint(this.sohan) < 110
-    ) {
-      this.setPrompt('PRESS F  •  PUNCH SOHAN');
-      return;
     }
 
     if (
@@ -3598,6 +3622,16 @@ class AdventureScene extends Phaser.Scene {
       !this.swordEquipped &&
       this.distanceToPoint(this.swordMarker) < 70
     ) {
+      if (this.sohan && this.sohan.active && !this.sohanDefeated) {
+        if (!this.sohanIntroTriggered) {
+          this.beginSohanEncounterDialogue();
+        } else {
+          this.showStoryMessage('Defeat Sohan before taking the sword.', 1800);
+        }
+
+        return;
+      }
+
       this.pickUpSword();
       return;
     }
@@ -4333,18 +4367,6 @@ class AdventureScene extends Phaser.Scene {
           enemy,
           enemy.idleAnimation
         );
-
-        if (
-          !this.sohanIntroTriggered &&
-          Phaser.Math.Distance.Between(
-            this.chitra.x,
-            this.chitra.y,
-            enemy.x,
-            enemy.y
-          ) <= 205
-        ) {
-          this.beginSohanEncounterDialogue();
-        }
 
         return;
       }
