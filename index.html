@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>Chitra Adventure</title>
+
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+canvas{
+    display:block;
+    max-width:100%;
+    max-height:100vh;
+
+    image-rendering:pixelated;
+    image-rendering:-moz-crisp-edges;
+    image-rendering:crisp-edges;
+}
+
+/* =====================================
+   COUNTDOWN GATE
+===================================== */
+
+#launch-gate{
+    position:fixed;
+    inset:0;
+    z-index:999999;
+
+    background:#000;
+    color:#fff;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+#launch-title{
+    font-size:clamp(28px,5vw,64px);
+    font-weight:900;
+    letter-spacing:5px;
+    margin-bottom:45px;
+}
+
+#countdown{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:clamp(8px,3vw,35px);
+
+    font-size:clamp(38px,10vw,110px);
+    font-weight:900;
+    font-variant-numeric:tabular-nums;
+}
+
+.time-unit{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.time-label{
+    margin-top:12px;
+
+    font-size:clamp(10px,1.5vw,17px);
+    font-weight:700;
+    letter-spacing:4px;
+}
+
+#launch-date{
+    margin-top:55px;
+
+    font-size:clamp(11px,1.8vw,18px);
+    font-weight:700;
+    letter-spacing:3px;
+}
+
+@media (max-width:480px){
+
+    #launch-title{
+        letter-spacing:2px;
+    }
+
+    #countdown{
+        gap:7px;
+    }
+
+    .time-label{
+        letter-spacing:1px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="launch-gate">
+
+    <h1 id="launch-title">
+        COMING SOON
+    </h1>
+
+    <div id="countdown">
+
+        <div class="time-unit">
+            <span id="hours">00</span>
+            <span class="time-label">HOURS</span>
+        </div>
+
+        <span>:</span>
+
+        <div class="time-unit">
+            <span id="minutes">00</span>
+            <span class="time-label">MINUTES</span>
+        </div>
+
+        <span>:</span>
+
+        <div class="time-unit">
+            <span id="seconds">00</span>
+            <span class="time-label">SECONDS</span>
+        </div>
+
+    </div>
+
+    <p id="launch-date">
+        15 DECEMBER 2026 · 10:40 PM IST
+    </p>
+
+</div>
+
+<!-- GAME FILES -->
+
+<script src="js/dialogue.js"></script>
+<script src="js/AdventureScene.js"></script>
+<script src="js/game.js"></script>
+
+<!-- COUNTDOWN SYSTEM -->
+
+<script>
+(() => {
+
+    /* =====================================
+       DEVELOPMENT SETTINGS
+       true  = skip countdown
+       false = show countdown
+    ===================================== */
+
+    const DEV_SKIP_COUNTDOWN = true;
+
+    const launchTime = new Date(
+        "2026-12-15T22:40:00+05:30"
+    ).getTime();
+
+    const gate =
+        document.getElementById("launch-gate");
+
+    if (DEV_SKIP_COUNTDOWN) {
+
+        gate?.remove();
+
+        document.body.style.overflow =
+            "auto";
+
+        console.log(
+            "DEV MODE: Countdown skipped."
+        );
+
+        return;
+    }
+
+    const hoursElement =
+        document.getElementById("hours");
+
+    const minutesElement =
+        document.getElementById("minutes");
+
+    const secondsElement =
+        document.getElementById("seconds");
+
+    function updateCountdown() {
+
+        const now = Date.now();
+
+        const remaining =
+            launchTime - now;
+
+        if (remaining <= 0) {
+
+            gate?.remove();
+
+            document.body.style.overflow =
+                "auto";
+
+            return;
+        }
+
+        const totalHours = Math.floor(
+            remaining /
+            (1000 * 60 * 60)
+        );
+
+        const minutes = Math.floor(
+            (remaining / (1000 * 60)) % 60
+        );
+
+        const seconds = Math.floor(
+            (remaining / 1000) % 60
+        );
+
+        hoursElement.textContent =
+            String(totalHours)
+                .padStart(2, "0");
+
+        minutesElement.textContent =
+            String(minutes)
+                .padStart(2, "0");
+
+        secondsElement.textContent =
+            String(seconds)
+                .padStart(2, "0");
+    }
+
+    updateCountdown();
+
+    const countdownInterval =
+        setInterval(() => {
+
+            if (Date.now() >= launchTime) {
+
+                clearInterval(
+                    countdownInterval
+                );
+            }
+
+            updateCountdown();
+
+        }, 250);
+
+})();
+</script>
+
+</body>
+</html>

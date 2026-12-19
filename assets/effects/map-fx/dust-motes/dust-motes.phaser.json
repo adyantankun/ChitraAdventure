@@ -1,0 +1,655 @@
+{
+  "frames": {
+    "dust-motes_0000": {
+      "frame": {
+        "x": 266,
+        "y": 198,
+        "w": 61,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 17,
+        "y": 2,
+        "w": 61,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0001": {
+      "frame": {
+        "x": 2,
+        "y": 100,
+        "w": 62,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 16,
+        "y": 2,
+        "w": 62,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0002": {
+      "frame": {
+        "x": 68,
+        "y": 100,
+        "w": 62,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 16,
+        "y": 2,
+        "w": 62,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0003": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 15,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0004": {
+      "frame": {
+        "x": 134,
+        "y": 100,
+        "w": 62,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 16,
+        "y": 2,
+        "w": 62,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0005": {
+      "frame": {
+        "x": 200,
+        "y": 100,
+        "w": 62,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 16,
+        "y": 2,
+        "w": 62,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0006": {
+      "frame": {
+        "x": 266,
+        "y": 100,
+        "w": 62,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 16,
+        "y": 2,
+        "w": 62,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0007": {
+      "frame": {
+        "x": 332,
+        "y": 100,
+        "w": 62,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 17,
+        "y": 2,
+        "w": 62,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0008": {
+      "frame": {
+        "x": 398,
+        "y": 100,
+        "w": 62,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 62,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0009": {
+      "frame": {
+        "x": 69,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0010": {
+      "frame": {
+        "x": 136,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0011": {
+      "frame": {
+        "x": 203,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0012": {
+      "frame": {
+        "x": 2,
+        "y": 198,
+        "w": 62,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 62,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0013": {
+      "frame": {
+        "x": 331,
+        "y": 198,
+        "w": 61,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 61,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0014": {
+      "frame": {
+        "x": 132,
+        "y": 296,
+        "w": 60,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 60,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0015": {
+      "frame": {
+        "x": 196,
+        "y": 296,
+        "w": 60,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 60,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0016": {
+      "frame": {
+        "x": 260,
+        "y": 296,
+        "w": 60,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 60,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0017": {
+      "frame": {
+        "x": 324,
+        "y": 296,
+        "w": 60,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 60,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0018": {
+      "frame": {
+        "x": 388,
+        "y": 296,
+        "w": 60,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 60,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0019": {
+      "frame": {
+        "x": 2,
+        "y": 394,
+        "w": 60,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 60,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0020": {
+      "frame": {
+        "x": 66,
+        "y": 394,
+        "w": 60,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 60,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0021": {
+      "frame": {
+        "x": 130,
+        "y": 394,
+        "w": 60,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 60,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0022": {
+      "frame": {
+        "x": 194,
+        "y": 394,
+        "w": 60,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 60,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0023": {
+      "frame": {
+        "x": 396,
+        "y": 198,
+        "w": 61,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 61,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0024": {
+      "frame": {
+        "x": 68,
+        "y": 198,
+        "w": 62,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 62,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0025": {
+      "frame": {
+        "x": 270,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0026": {
+      "frame": {
+        "x": 337,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0027": {
+      "frame": {
+        "x": 404,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 63,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0028": {
+      "frame": {
+        "x": 134,
+        "y": 198,
+        "w": 62,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 62,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0029": {
+      "frame": {
+        "x": 2,
+        "y": 296,
+        "w": 61,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 61,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0030": {
+      "frame": {
+        "x": 67,
+        "y": 296,
+        "w": 61,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 61,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    },
+    "dust-motes_0031": {
+      "frame": {
+        "x": 200,
+        "y": 198,
+        "w": 62,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 62,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 96,
+        "h": 96
+      }
+    }
+  },
+  "meta": {
+    "app": "ChitraAdventure PVFX Converter",
+    "version": "1.0",
+    "image": "sprite-sheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 469,
+      "h": 490
+    },
+    "scale": "1"
+  }
+}
