@@ -42,8 +42,8 @@ const ANIM_CONFIG = {
   // New LayyingandStanding.png sheet.
   chitraLieLoop: {
     sheet: 'chitraSit',
-    start: 5,
-    end: 8,
+    start: 4,
+    end: 10,
     rate: 4,
     repeat: -1,
     scale: 0.20
@@ -51,7 +51,7 @@ const ANIM_CONFIG = {
 
   chitraStandUp: {
     sheet: 'chitraSit',
-    start: 9,
+    start: 11,
     end: 15,
     rate: 7,
     repeat: 0,
@@ -60,8 +60,8 @@ const ANIM_CONFIG = {
 
   adyanRiseUp: {
     sheet: 'adyanRise',
-    start: 0,
-    end: 15,
+    start: 4,
+    end: 11,
     rate: 8,
     repeat: 0,
     scale: 0.10
@@ -515,7 +515,7 @@ class AdventureScene extends Phaser.Scene {
       ['chitraBlessedRun', 'BlessedRunning.png',  256,341,325,0.157],
       ['chitraBlessedAttack1', 'blessedattack1.png', 256,255,240,0.199],
       ['chitraBlessedAttack2', 'blessedattack2.png', 288,288,272,0.176],
-      ['chitraBlessedPowerAttack', 'Blessed_Sword_D-attack.png', 256,341,321,0.162],
+      ['chitraBlessedPowerAttack', 'Blessed_Sword_D+attack.png', 256,341,321,0.162],
       ['chitraBlessedJump', 'blessedjump.png', 256,341,324,0.158],
       ['chitraBlessedJumpAttack', 'Blessed_Sword_Jump_attack.png', 230,216,203,0.236],
       ['chitraDeath', 'death.png', 256,256,240,0.197],
@@ -546,6 +546,24 @@ class AdventureScene extends Phaser.Scene {
     this.load.spritesheet(
       'adyanRise',
       'assets/characters/adyan/sittingandstanding.png',
+      {
+        frameWidth: 256,
+        frameHeight: 256
+      }
+    );
+
+    this.load.spritesheet(
+      'adyanCakeIdle',
+      'assets/characters/adyan/cakeidle.png',
+      {
+        frameWidth: 256,
+        frameHeight: 256
+      }
+    );
+
+    this.load.spritesheet(
+      'adyanCakeWalk',
+      'assets/characters/adyan/cakewalking.png',
       {
         frameWidth: 256,
         frameHeight: 256
@@ -837,6 +855,9 @@ class AdventureScene extends Phaser.Scene {
       -1
     );
 
+    add('adyanCakeIdleLoop', 'adyanCakeIdle', 0, 15, 6, -1);
+    add('adyanCakeWalkLoop', 'adyanCakeWalk', 0, 15, 10, -1);
+
 
     const gameAnimations = [
       // BEFORE BLESSING: sword pickup, unblessed sword movement and combat.
@@ -857,7 +878,7 @@ class AdventureScene extends Phaser.Scene {
       ['chitraWetOnce', 'chitraWet', 0, 11, 10, 0],
       ['chitraWetWalkLoop', 'chitraWetWalk', 0, 15, 9, -1],
       ['chitraDryOnce', 'chitraDry', 0, 15, 10, 0],
-      ['chitraPrayOnce', 'chitraPray', 0, 15, 10, 0],
+      ['chitraPrayOnce', 'chitraPray', 0, 11, 10, 0],
 
       // AFTER BLESSING: full movement, jump and combat set.
       ['chitraBlessedIdleLoop', 'chitraBlessedWalk', 0, 0, 1, -1],
@@ -1022,9 +1043,6 @@ class AdventureScene extends Phaser.Scene {
         this.chitra.body.setOffset(Math.round((fw - bw) / 2), Math.round(feet - bh));
       }
     }
-
-    
-    
 
     this.chitra.play(key, true);
 
@@ -2280,6 +2298,10 @@ class AdventureScene extends Phaser.Scene {
       bodyOffset: [29, 82]
     });
 
+    if (this.sohan) {
+      this.sohan.setVisible(false);
+    }
+
     return this.sohan;
   }
 
@@ -2292,6 +2314,7 @@ class AdventureScene extends Phaser.Scene {
     if (
       this.sohanIntroTriggered ||
       this.sohanIntroDone ||
+      !this.swordEquipped ||
       !this.sohan ||
       !this.sohan.active ||
       this.sohan.dead ||
@@ -2348,9 +2371,19 @@ class AdventureScene extends Phaser.Scene {
       showDialogue(
         this,
         [
-          'Sohan: That sword belongs to me. Hand it over.',
-          'Chitra: It was left behind. I am taking it.',
-          'Sohan: Then you will have to fight me for it.'
+        'Sohan: Well, well. What do we have here?',
+        'Chitra: Move.',
+        'Sohan: That is no way to greet someone.',
+        'Chitra: I am not interested. Move.',
+        'Sohan: That is a pretty interesting sword you have got there.',
+        'Chitra: It is mine.',
+        'Sohan: Not for long.',
+        'Chitra: Excuse me?',
+        'Sohan: Hand it over. I could make good use of something like that.',
+        'Chitra: I said no.',
+        'Sohan: You really think you can stop me?',
+        'Chitra: I do not think. I know.',
+        'Sohan: Let us see about that!'
         ],
         () => {
           if (!this.chitra || !this.chitra.active) return;
@@ -2565,7 +2598,7 @@ class AdventureScene extends Phaser.Scene {
       this.swordThoughtText = this.add.text(
         this.swordThoughtMarker.x + (this.swordThoughtMarker.width || 0) / 2,
         this.swordThoughtMarker.y + (this.swordThoughtMarker.height || 0) / 2,
-        "She's thinking of picking it up...",
+        'He dropped his sword... I should pick it up.',
         {
           fontFamily: 'Georgia, serif',
           fontSize: '16px',
@@ -2930,9 +2963,23 @@ class AdventureScene extends Phaser.Scene {
     showDialogue(
       this,
       [
-        'Chitra: This is not working. We should part ways.',
-        'Adyan: But you are my queen. Without you, who would I be? Who would I obey?',
-        'Chitra: But I do not want you.'
+      'Chitra: Adyan... we need to talk.',
+      'Adyan: Hmm? What is wrong, my queen?',
+      'Chitra: I do not think this is working anymore.',
+      'Adyan: What do you mean?',
+      'Chitra: I mean... we should part ways.',
+      'Adyan: Part ways?',
+      'Chitra: Yes. I do not want to continue this relationship.',
+      'Adyan: But... why? Did I do something?',
+      'Chitra: It is not about one thing. I just do not want this anymore.',
+      'Adyan: But you are my queen. Without you, who would I be? Who would I obey?',
+      'Chitra: I am not your queen, Adyan.',
+      'Adyan: You will always be my queen.',
+      'Chitra: I do not want you.',
+      'Adyan: ...I understand.',
+      'Adyan: I suppose... I should go, then.',
+      'Chitra: Adyan...',
+      'Adyan: Take care of yourself, Chitra.'
       ],
       () => this.playOpeningCutscene(
         groundY,
@@ -3495,16 +3542,7 @@ class AdventureScene extends Phaser.Scene {
       const dSword = this.distanceToPoint(this.swordMarker);
 
       if (dSword < 64) {
-        if (this.sohan && !this.sohanDefeated) {
-          this.setPrompt(
-            this.sohanIntroDone
-              ? 'PRESS F  •  PUNCH SOHAN'
-              : 'SOHAN IS GUARDING THE SWORD  •  APPROACH HIM'
-          );
-        } else {
-          this.setPrompt('PRESS E  •  PICK UP THE SWORD');
-        }
-
+        this.setPrompt('PRESS E  •  PICK UP THE SWORD');
         return;
       }
 
@@ -3517,6 +3555,17 @@ class AdventureScene extends Phaser.Scene {
 
         return;
       }
+    }
+
+    if (
+      this.sohan &&
+      this.sohan.active &&
+      !this.sohanDefeated &&
+      this.sohanIntroDone &&
+      this.distanceToPoint(this.sohan) < 110
+    ) {
+      this.setPrompt('PRESS F  •  PUNCH SOHAN');
+      return;
     }
 
     if (
@@ -3549,15 +3598,6 @@ class AdventureScene extends Phaser.Scene {
       !this.swordEquipped &&
       this.distanceToPoint(this.swordMarker) < 70
     ) {
-      if (this.sohan && !this.sohanDefeated) {
-        this.showStoryMessage(
-          'Defeat Sohan before taking the sword.',
-          1800
-        );
-
-        return;
-      }
-
       this.pickUpSword();
       return;
     }
@@ -3596,6 +3636,10 @@ class AdventureScene extends Phaser.Scene {
         this.swordEquipped = true;
 
         this.swordOnGround.setVisible(false);
+
+        if (this.sohan && this.sohan.active) {
+          this.sohan.setVisible(true);
+        }
 
         this.isSpecialAction = false;
         this.canMove = true;
@@ -3899,22 +3943,19 @@ class AdventureScene extends Phaser.Scene {
             : 85
         );
 
-    const damage = this.isBlessed
-      ? 48
-      : (
-          this.swordEquipped
-            ? 34
-            : 16
-        );
-
     const facing = this.chitra.flipX ? -1 : 1;
 
     const targets = this.enemies
       .filter((enemy) => enemy && enemy.active && !enemy.dead)
       .filter((enemy) => {
         const dx = enemy.x - this.chitra.x;
+        const unarmedReach = airborne ? 118 : 85;
+        const targetReach = this.swordEquipped &&
+          !(enemy.enemyName === 'Sohan' && !this.sohanDefeated)
+          ? reach
+          : unarmedReach;
 
-        return Math.abs(dx) <= reach &&
+        return Math.abs(dx) <= targetReach &&
           Math.abs(enemy.y - this.chitra.y) <= 115 &&
           (
             Math.abs(dx) <= 24 ||
@@ -3928,6 +3969,19 @@ class AdventureScene extends Phaser.Scene {
       );
 
     const target = targets[0] || null;
+    const isSohanUnarmedFight = Boolean(
+      target &&
+      target.enemyName === 'Sohan' &&
+      !this.sohanDefeated
+    );
+
+    const damage = isSohanUnarmedFight
+      ? 16
+      : this.isBlessed
+        ? 48
+        : this.swordEquipped
+          ? 34
+          : 16;
 
     if (
       target &&
@@ -3970,7 +4024,7 @@ class AdventureScene extends Phaser.Scene {
 
     const attackKey = isSlapFinisher
       ? 'chitraSlapOnce'
-      : !this.swordEquipped
+      : !this.swordEquipped || isSohanUnarmedFight
         ? 'chitraPunchOnce'
         : airborne
           ? (
@@ -4751,32 +4805,19 @@ class AdventureScene extends Phaser.Scene {
     this.chitra.body.setVelocity(0, 0);
     this.setPrompt('');
 
-    const marker = this.getObject('AdyanReunion');
-    const x = marker ? marker.x : this.chitra.x + 170;
+    const marker =
+      this.getObject('AdyanReunion') ||
+      this.getObject('adyan_coming with cake');
+    const x = marker ? marker.x : this.chitra.x + 120;
     const y = marker ? marker.y : this.chitra.y;
+    const startX = x + 150;
 
-    this.adyanFinal = this.physics.add.sprite(x, y, 'adyanRise', 0)
+    this.adyanFinal = this.add.sprite(startX, y, 'adyanCakeWalk', 0)
       .setOrigin(0.5, 1)
       .setScale(TUNING.adyan.riseScale)
-      .setDepth(this.actorDepth(y) + 2);
-    this.adyanFinal.body.setAllowGravity(false);
-    this.adyanFinal.body.setVelocity(0, 0);
-    this.adyanFinal.body.setSize(100, 150);
-    this.adyanFinal.body.setOffset(75, 80);
-
-    // A simple cake is drawn in-world so this ending does not depend on
-    // an unconfirmed external cake asset.
-    const cake = this.add.graphics();
-    cake.fillStyle(0xf5d7b0, 1);
-    cake.fillRoundedRect(x + 22, y - 62, 36, 22, 4);
-    cake.fillStyle(0xd96b83, 1);
-    cake.fillRoundedRect(x + 22, y - 69, 36, 10, 3);
-    cake.fillStyle(0xffe9a8, 1);
-    cake.fillRect(x + 39, y - 80, 3, 11);
-    cake.fillStyle(0xffa84d, 1);
-    cake.fillTriangle(x + 40, y - 84, x + 37, y - 78, x + 43, y - 78);
-    cake.setDepth(this.actorDepth(y) + 3);
-    this.finalCake = cake;
+      .setDepth(this.actorDepth(y) + 2)
+      .setFlipX(false)
+      .play('adyanCakeWalkLoop');
 
     this.letterboxClose();
     const camera = this.cameras.main;
@@ -4784,18 +4825,23 @@ class AdventureScene extends Phaser.Scene {
     camera.pan((this.chitra.x + x) / 2, (this.chitra.y + y) / 2 - 30, 1300, 'Sine.easeInOut');
     camera.zoomTo(3.6, 1300, 'Sine.easeInOut');
 
-    this.time.delayedCall(1450, () => {
-      if (!this.adyanFinal || !this.adyanFinal.active) return;
-      this.adyanFinal.play('adyanRiseUp');
-      this.time.delayedCall(1700, () => {
-        if (!this.endingStarted) return;
+    this.tweens.add({
+      targets: this.adyanFinal,
+      x,
+      duration: 1500,
+      ease: 'Sine.easeInOut',
+      onComplete: () => {
+        if (!this.adyanFinal || !this.adyanFinal.active) return;
+
+        this.adyanFinal.play('adyanCakeIdleLoop');
         showDialogue(this, [
-          'Adyan: Chitra...',
-          'Chitra: You came back.',
-          'Adyan: I did. And I brought you something.',
-          'Adyan: Happy birthday. I wanted to ask you something...'
+          'Adyan: Hi, Chitra.',
+          'Chitra: What are you doing here?',
+          'Adyan: I was hoping you would ask. Happy birthday.',
+          'Chitra: You came all this way with a cake?',
+          'Adyan: I wanted to see you, and ask you something.'
         ], () => this.openProposalStage(1));
-      });
+      }
     });
   }
 
@@ -4896,7 +4942,7 @@ class AdventureScene extends Phaser.Scene {
         this.endingSubtitle.setText('This time, NO is impossible to miss.');
       });
       yes.on('pointerdown', () => {
-        this.showProposalEnding('He said yes to forever. The adventure ends together.');
+        this.openProposalStage(3);
       });
       no.on('pointerdown', () => {
         if (noReady) this.openProposalStage(3);
@@ -5010,7 +5056,9 @@ class AdventureScene extends Phaser.Scene {
       !this.endingStarted &&
       this.moonstoneKeeperDefeated
     ) {
-      const reunionMarker = this.getObject('AdyanReunion');
+      const reunionMarker =
+        this.getObject('AdyanReunion') ||
+        this.getObject('adyan_coming with cake');
       const reunionPoint = reunionMarker || {
         x: this.moonstoneKeeper ? this.moonstoneKeeper.x + 220 : this.chitra.x + 220,
         y: this.chitra.y
